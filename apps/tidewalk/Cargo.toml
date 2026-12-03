@@ -1,0 +1,46 @@
+[package]
+name = "tidewalk"
+description = "Command-line front end: inspect, census, convert, run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tidewalk-core.workspace = true
+tidewalk-pe.workspace = true
+tidewalk-loader.workspace = true
+tidewalk-hle.workspace = true
+tidewalk-shader = { workspace = true, features = ["host"] }
+tidewalk-game.workspace = true
+tidewalk-formats.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# The main monitor's size, for the output size's default (`native_1440p::size`).
+windows-sys = { workspace = true, features = ["Win32_UI_WindowsAndMessaging"] }
+
+[features]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "tidewalk-core/diagnostics",
+    "tidewalk-hle/diagnostics",
+    "tidewalk-loader/diagnostics",
+    "tidewalk-shader/diagnostics",
+]
+# The A/B switches (`TIDEWALK_AB`) in a build without the rest of diagnostics.
+ab = ["tidewalk-hle/ab"]
+# The timeline and the critical-path tracer (`TIDEWALK_TIMELINE`, `TIDEWALK_CRITPATH`) without the rest of diagnostics.
+timeline = ["tidewalk-hle/timeline"]
+
+[lints]
+workspace = true
